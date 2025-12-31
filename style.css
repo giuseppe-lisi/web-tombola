@@ -1,0 +1,56 @@
+/* google font import */
+@import url('https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap');
+
+/* reset e basics */
+
+* {
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+    font-family: "Freckle Face";
+}
+
+body {
+    background-color: rgb(176, 55, 55);
+    color: white;
+}
+
+.wrapper {
+    width: 80%;
+    margin: auto;
+}
+
+header {
+    padding-block: 40px;
+    font-size: 2rem;
+}
+
+/* styling elementi */
+
+#numContainer {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 20px;
+    text-align: center;
+    width: 70%;
+}
+
+.num {
+    width: 2rem;
+    height: 2rem;
+    padding: 25px;
+    font-size: 1.7rem;
+    background-color: whitesmoke;
+    color: black;
+    border: 2px solid rgb(23, 23, 23);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.accent {
+    background-color: rgb(255, 92, 92);
+}
