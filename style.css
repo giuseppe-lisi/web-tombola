@@ -16,13 +16,22 @@ body {
 }
 
 .wrapper {
-    width: 80%;
+    width: 70%;
     margin: auto;
 }
 
 header {
     padding-block: 40px;
     font-size: 2rem;
+}
+
+.accent {
+    background-color: rgb(255, 92, 92) !important;
+}
+
+.flex {
+    display: flex;
+    justify-content: space-between;
 }
 
 /* styling elementi */
@@ -51,6 +60,25 @@ header {
     align-items: center;
 }
 
-.accent {
-    background-color: rgb(255, 92, 92);
+#lastNum {
+    background-color: white;
+    font-size: 4rem;
+    padding: 40px;
+    margin-bottom: 20px;
+    color: black;
+    text-align: center;
+    font-size: 7rem;
+}
+
+button {
+    padding: 10px;
+    font-size: 1.5rem;
+}
+
+#draw {
+    background-color: rgb(111, 213, 164);
+}
+
+#end {
+    background-color: rgb(189, 81, 102);
 }
