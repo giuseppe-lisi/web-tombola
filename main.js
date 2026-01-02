@@ -1,33 +1,48 @@
 let numbersContainer = document.getElementById("numContainer");
 let draw = document.getElementById("draw");
+let reset = document.getElementById("end");
+let lastNum = document.getElementById("lastNum");
 let numbersArray = [];
 
-// genera i numeri della tombola a schermo
-for (let i = 1; i <= 90; i++) {
-    numbersContainer.innerHTML += `<div class="num" id="${i}">${i}</div>`;
-    numbersArray.push(i);
+// genera i numeri della tombola
+function generateNumbers() {
+    numbersArray = [];
+    for (let i = 1; i <= 90; i++) {
+        // svuota l'array e ci mette dentro i numeri da 1 a 90
+        numbersArray.push(i);
+    }
 }
 
-//get random numbers function
-function getRandomInt(min, max) {
-    const minCeiled = Math.ceil(min);
-    const maxFloored = Math.floor(max);
-    return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
+function renderNumbers() {
+    numbersContainer.innerHTML = "";
+    for (let i = 1; i <= numbersArray.length; i++) {
+        numbersContainer.innerHTML += `<div class="num" id="${i}">${i}</div>`
+    }
 }
 
-// colors drawn number
 function drawNumber() {
-    // elimina dai possibili numeri quelli già pescati
-    const randomElement = numbersArray[Math.floor(Math.random() * numbersArray.length)];
-    const index = numbersArray.indexOf(randomElement);
+    // sceglie un numero casuale quando viene premuto il bottone
+    // ed elimina dai possibili numeri quelli già pescati
+    const randomNumber = numbersArray[Math.floor(Math.random() * numbersArray.length)];
+    const index = numbersArray.indexOf(randomNumber);
     numbersArray.splice(index, 1);
     
+    // segna l'ultimo numero uscito a schermo
+    lastNum.innerText = randomNumber;
+    
     // evidenzia il numero appena pescato
-    const drawnNumber = document.getElementById(randomElement);
+    const drawnNumber = document.getElementById(randomNumber);
     drawnNumber.classList.add("accent");
 }
 
-// crea un array con tutti i numeri presenti a schermo
-let numbers = document.getElementsByClassName("num");
+function resetGame() {
+    generateNumbers();
+    renderNumbers();
+    lastNum.innerText = "";
+}
+
+generateNumbers();
+renderNumbers();
 
 draw.addEventListener("click", drawNumber);
+reset.addEventListener("click", resetGame);
